@@ -1,0 +1,18 @@
+{
+  "name": "my-second-brain",
+  "displayName": "My Second Brain",
+  "version": "0.1.1",
+  "defaultEnabled": false,
+  "description": "Portable Bun-powered vault workflows for durable projects, notes, and agent goals",
+  "author": {
+    "name": "My Agent Dojo"
+  },
+  "repository": "https://github.com/myagentdojo/my-second-brain",
+  "license": "Proprietary",
+  "keywords": [
+    "agent-plugin",
+    "bun"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/claude/hooks.json"
+}
