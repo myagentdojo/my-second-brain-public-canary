@@ -1,0 +1,28 @@
+name: Prove and package plugin
+
+on:
+  push:
+    branches:
+      - "candidate/**"
+
+permissions:
+  contents: read
+
+jobs:
+  distribution:
+    name: Sanitized public distribution
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify marketplace distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s plugin/.claude-plugin/plugin.json
+          test -s plugin/.codex-plugin/plugin.json
+          test -s .claude-plugin/marketplace.json
+          test -s .agents/plugins/marketplace.json
+          test -x plugin/bin/hello-world
+          node -e 'for (const path of process.argv.slice(1)) JSON.parse(require("node:fs").readFileSync(path, "utf8"))' plugin/.claude-plugin/plugin.json plugin/.codex-plugin/plugin.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json
